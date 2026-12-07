@@ -1,75 +1,458 @@
 <!doctype html>
-<html lang="en-US">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BISHGOSH</title>
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Space+Grotesk&display=swap" rel="stylesheet">
-
-  <!-- Main stylesheet -->
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BISHSTIM — Recovery Routine Quiz</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
+  <main class="shell">
+    <header class="hero" id="hero">
+      <div class="brand">BISHSTIM</div>
+      <h1>What’s your recovery style?</h1>
+      <p class="intro">
+        Take this quick, playful quiz to share what you look for in your recovery
+        and relaxation routine. BISHSTIM is an early concept and is not available
+        for purchase.
+      </p>
+    </header>
 
-<!-- Header Section -->
-<header>	
-  <nav> 
-    <div class="logo">BISHGOSH</div>
-    <ul>
-      <li><a href="index.html" class="active">HOME</a></li>
-      <li><a href="about.html">ABOUT</a></li>
-      <li><a href="bishstim.html">BISHSTIM</a></li>
-      <li><a href="contact.html">CONTACT</a></li>
-    </ul>
-  </nav>		
-</header>
+    <div class="progress-wrap" id="progress-wrap" aria-hidden="true">
+      <div class="progress" id="progress"></div>
+    </div>
 
-<main>
+    <form id="quiz">
+      <div class="question">
+        <fieldset>
+          <legend>
+            <span class="question-number">Question 01</span>
+            Which best describes your current routine?
+          </legend>
+          <div class="options">
+            <label class="option">
+              <input type="radio" name="routine" value="consistent" />
+              <span>I have a routine I stick to</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="routine" value="as_needed" />
+              <span>I try things when I need them</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="routine" value="figuring_out" />
+              <span>I’m still figuring out what works</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="routine" value="none" />
+              <span>I don’t currently have a recovery routine</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <h1>Conducting the Future. One BISH at a Time.</h1> 
-    <p class="tagline">IS THE BISH ON?</p>
-    <a href="bishstim.html" class="cta-button">IS THE BISH ON??</a>
-  </section>
+      <div class="question">
+        <fieldset>
+          <legend>
+            <span class="question-number">Question 02</span>
+            What are you most interested in supporting? Select up to two.
+          </legend>
+          <div class="options">
+            <label class="option">
+              <input type="checkbox" name="goals" value="relaxation" />
+              <span>Relaxation or winding down</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="goals" value="post_exercise" />
+              <span>Post-exercise recovery</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="goals" value="everyday_comfort" />
+              <span>Everyday comfort</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="goals" value="sleep" />
+              <span>My sleep routine</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="goals" value="aches_tension" />
+              <span>Managing occasional aches or tension</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="goals" value="other" />
+              <span>Something else</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="goals" value="none" />
+              <span>None of these</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
 
-  <!-- BISHSTIM Section -->
-  <section class="page">
-    <h1>BISHSTIM</h1>
-    <p>The wearable that does what your medications, modalities, and manifestation journals can't. BISHSTIM is your daily dose of conductivity.</p>
-    <p>Integrating bioplasma, copper-knits, and PEMF stimulation — this is biotech BISH.</p>
-  </section>
+      <div class="question">
+        <fieldset>
+          <legend>
+            <span class="question-number">Question 03</span>
+            What do you currently use as part of your recovery or relaxation routine?
+            Select all that apply.
+          </legend>
+          <div class="options">
+            <label class="option">
+              <input type="checkbox" name="current" value="rest" />
+              <span>Rest or sleep</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="current" value="movement" />
+              <span>Stretching, yoga, or mobility</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="current" value="massage" />
+              <span>Massage or foam rolling</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="current" value="temperature" />
+              <span>Heat or cold</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="current" value="mindfulness" />
+              <span>Meditation or breathing exercises</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="current" value="professional" />
+              <span>Physical therapy or another professional service</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="current" value="wearables" />
+              <span>Wearable or wellness technology</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="current" value="nothing" />
+              <span>Nothing in particular</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="current" value="other" />
+              <span>Other</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
 
-  <!-- Contact Section -->
-  <section class="page">
-    <h1>Contact</h1>
-    <p>
-      Want to collaborate or share your personal experience with chronic illness?
-      Email me, head BISH at 
-      <a href="mailto:bishgosh@outlook.com">bishgosh@outlook.com</a>
-    </p>
+      <div class="question">
+        <fieldset>
+          <legend>
+            <span class="question-number">Question 04</span>
+            What tends to get in the way of your routine?
+          </legend>
+          <div class="options">
+            <label class="option">
+              <input type="radio" name="barrier" value="time" />
+              <span>It takes too much time</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="barrier" value="consistency" />
+              <span>It’s hard to remember or stick with</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="barrier" value="cost" />
+              <span>It costs too much</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="barrier" value="uncertain" />
+              <span>I’m unsure what to try</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="barrier" value="options" />
+              <span>The options I’ve tried haven’t suited me</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="barrier" value="none" />
+              <span>Nothing gets in the way</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="barrier" value="other" />
+              <span>Other</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
 
-    <form action="mailto:bish@bishgosh.com" method="POST" enctype="text/plain">
-      <label for="name">Name:</label>
-      <input type="text" id="name" name="name" required>
+      <div class="question">
+        <fieldset>
+          <legend>
+            <span class="question-number">Question 05</span>
+            How often do you wear athletic sets such as a tank and shorts?
+          </legend>
+          <div class="options">
+            <label class="option">
+              <input type="radio" name="athletic_wear" value="most_days" />
+              <span>Most days</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="athletic_wear" value="few_week" />
+              <span>A few times a week</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="athletic_wear" value="few_month" />
+              <span>A few times a month</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="athletic_wear" value="rarely" />
+              <span>Rarely or never</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
 
-      <label for="email">Email:</label>
-      <input type="email" id="email" name="email" required>
+      <div class="question">
+        <fieldset>
+          <legend>
+            <span class="question-number">Question 06</span>
+            How appealing is the general idea of recovery-oriented technology built
+            into athletic clothing?
+          </legend>
+          <div class="options">
+            <label class="option">
+              <input type="radio" name="appeal" value="not_at_all" />
+              <span>Not at all appealing</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="appeal" value="slightly" />
+              <span>Slightly appealing</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="appeal" value="moderately" />
+              <span>Moderately appealing</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="appeal" value="very" />
+              <span>Very appealing</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="appeal" value="need_more" />
+              <span>I’d need to know more</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
 
-      <label for="message">Message:</label>
-      <textarea id="message" name="message" rows="6" required></textarea>
+      <div class="question">
+        <fieldset>
+          <legend>
+            <span class="question-number">Question 07</span>
+            What would matter most when considering something like this?
+            Choose up to three.
+          </legend>
+          <div class="options">
+            <label class="option">
+              <input type="checkbox" name="priorities" value="fit" />
+              <span>Comfort and fit</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="priorities" value="evidence" />
+              <span>Evidence about safety and effectiveness</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="priorities" value="price" />
+              <span>Price</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="priorities" value="ease" />
+              <span>Ease of use</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="priorities" value="battery" />
+              <span>Battery life or charging</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="priorities" value="washing" />
+              <span>Washing and care</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="priorities" value="appearance" />
+              <span>Appearance</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="priorities" value="professional" />
+              <span>Advice from a health professional</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="priorities" value="explanation" />
+              <span>A clear explanation of how it works</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="priorities" value="other" />
+              <span>Other</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
 
-      <button type="submit">Send</button>
+      <div class="question">
+        <fieldset>
+          <legend>
+            <span class="question-number">Question 08</span>
+            What would you expect to pay for a set like this, if it were available
+            and supported by appropriate evidence?
+          </legend>
+          <div class="options">
+            <label class="option">
+              <input type="radio" name="price" value="under_100" />
+              <span>Under $100</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="price" value="100_199" />
+              <span>$100–$199</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="price" value="200_299" />
+              <span>$200–$299</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="price" value="300_499" />
+              <span>$300–$499</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="price" value="500_plus" />
+              <span>$500 or more</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="price" value="would_not_consider" />
+              <span>I wouldn’t consider buying it</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="price" value="not_sure" />
+              <span>I’m not sure</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="question">
+        <fieldset>
+          <legend>
+            <span class="question-number">Question 09</span>
+            How likely would you be to learn more if BISHSTIM becomes available?
+          </legend>
+          <div class="options">
+            <label class="option">
+              <input type="radio" name="learn_more" value="definitely_not" />
+              <span>Definitely not</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="learn_more" value="probably_not" />
+              <span>Probably not</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="learn_more" value="not_sure" />
+              <span>Not sure</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="learn_more" value="probably" />
+              <span>Probably</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="learn_more" value="definitely" />
+              <span>Definitely</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="question">
+        <label class="question-label" for="know_before">
+          <span class="question-number">Question 10</span>
+          What would you want to know before considering it? Optional
+        </label>
+        <textarea
+          id="know_before"
+          name="know_before"
+          placeholder="Share anything that would help you decide..."
+        ></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Submit responses</button>
+      </div>
     </form>
-  </section>
 
-</main>
+    <div class="result" id="result" role="status" aria-live="polite">
+      <div class="result-icon" aria-hidden="true">✓</div>
+      <h2>Thanks for sharing.</h2>
+      <p>
+        Your perspective helps us understand interest in recovery-focused concepts.
+        BISHSTIM is not currently available for purchase.
+      </p>
+    </div>
 
+    <aside class="disclaimer" id="disclaimer">
+      <strong>Concept research only.</strong>
+      BISHSTIM is an early-stage concept. This quiz does not collect medical
+      diagnoses or detailed personal health information. Safety and effectiveness
+      have not been established. BISHSTIM is not intended to diagnose, treat, cure,
+      or prevent any disease or condition.
+    </aside>
+  </main>
+
+  <script>
+    const quiz = document.querySelector("#quiz");
+    const hero = document.querySelector("#hero");
+    const progressWrap = document.querySelector("#progress-wrap");
+    const progress = document.querySelector("#progress");
+    const result = document.querySelector("#result");
+    const disclaimer = document.querySelector("#disclaimer");
+
+    // Limit multi-select questions to their stated maxima.
+    const limits = [
+      { name: "goals", limit: 2 },
+      { name: "priorities", limit: 3 }
+    ];
+
+    limits.forEach(({ name, limit }) => {
+      const inputs = quiz.querySelectorAll(`input[name="${name}"]`);
+
+      inputs.forEach((input) => {
+        input.addEventListener("change", () => {
+          const checked = [...inputs].filter((item) => item.checked);
+
+          if (checked.length > limit) {
+            checked[0].checked = false;
+          }
+        });
+      });
+    });
+
+    const questions = [...quiz.querySelectorAll(".question")];
+
+    quiz.addEventListener("change", () => {
+      const completed = questions.filter((question) => {
+        const checked = question.querySelector(
+          "input[type='radio']:checked, input[type='checkbox']:checked"
+        );
+        const textarea = question.querySelector("textarea");
+
+        return Boolean(checked) || Boolean(textarea?.value.trim());
+      }).length;
+
+      const percentage = Math.round((completed / questions.length) * 100);
+      progress.style.width = `${percentage}%`;
+    });
+
+    quiz.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(quiz);
+      const answers = Object.fromEntries(formData.entries());
+
+      // No answers are transmitted or persisted. To run a real study, connect
+      // a compliant survey storage service or analytics backend here.
+      console.info("Quiz submitted locally:", answers);
+
+      hero.style.display = "none";
+      progressWrap.style.display = "none";
+      quiz.style.display = "none";
+      disclaimer.style.display = "none";
+      result.style.display = "block";
+    });
+  </script>
 </body>
 </html>
-
-
-
