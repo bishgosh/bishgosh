@@ -6,18 +6,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BISHSTIM | Wellness Research Survey</title>
   <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .other-input {
+      margin: 8px 0 16px 28px;
+    }
+
+    .other-textbox {
+      width: 100%;
+      max-width: 400px;
+      box-sizing: border-box;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    .other-textbox:focus {
+      outline: none;
+      border-color: #777;
+    }
+  </style>
 </head>
+
 <body>
 
   <main class="shell">
+
     <header class="hero">
       <div class="brand">BISHSTIM</div>
+
       <h1>Help shape the future of physical wellness technology.</h1>
+
       <p class="intro">
         We are researching the experiences of people living with ADHD,
         hEDS, POTS and related chronic conditions to better understand
         their physical wellness needs and the products that could support them.
       </p>
+
       <p class="intro">
         This survey should take approximately 5–8 minutes.
         Your responses will help us understand unmet needs, existing
@@ -57,14 +83,18 @@
         Your feedback is valuable in helping shape the future of BISHSTIM.
       </p>
     </div>
+
   </main>
 
   <script>
+
     const sections = [
+
       {
         title: "1. Understanding your health",
         description: "First, we would like to understand a little about your health experience.",
         questions: [
+
           {
             id: "conditions",
             question: "Have you been diagnosed with any of the following conditions?",
@@ -82,6 +112,7 @@
               "Prefer not to say"
             ]
           },
+
           {
             id: "physical_health",
             question: "How would you describe your typical physical health?",
@@ -94,6 +125,7 @@
               "Symptoms fluctuate significantly"
             ]
           },
+
           {
             id: "flare_frequency",
             question: "How often do you experience symptom flare-ups?",
@@ -107,6 +139,7 @@
               "Rarely"
             ]
           }
+
         ]
       },
 
@@ -114,6 +147,7 @@
         title: "2. Pain and musculoskeletal symptoms",
         description: "We want to understand the physical discomfort and musculoskeletal symptoms you experience.",
         questions: [
+
           {
             id: "pain_frequency",
             question: "How frequently do you experience physical pain or discomfort?",
@@ -127,6 +161,7 @@
               "Never"
             ]
           },
+
           {
             id: "pain_locations",
             question: "Where do you most commonly experience pain or discomfort?",
@@ -144,6 +179,7 @@
               "Other"
             ]
           },
+
           {
             id: "pain_intensity",
             question: "On a typical day when you experience pain, how intense is it?",
@@ -157,6 +193,7 @@
               "9–10 – Very severe"
             ]
           },
+
           {
             id: "musculoskeletal_symptoms",
             question: "Which of the following physical symptoms do you experience?",
@@ -175,6 +212,7 @@
               "None of the above"
             ]
           },
+
           {
             id: "pain_interference",
             question: "How much does physical pain or discomfort interfere with your daily life?",
@@ -187,6 +225,7 @@
               "Extremely"
             ]
           }
+
         ]
       },
 
@@ -194,6 +233,7 @@
         title: "3. Nervous system regulation",
         description: "These questions explore how your body responds to stress, stimulation and rest.",
         questions: [
+
           {
             id: "dysregulation",
             question: "Do you often feel that your nervous system is dysregulated or in a state of fight or flight?",
@@ -207,6 +247,7 @@
               "Unsure"
             ]
           },
+
           {
             id: "regulation_experiences",
             question: "Which of the following experiences do you recognise?",
@@ -226,6 +267,7 @@
               "Other"
             ]
           },
+
           {
             id: "rest_transition",
             question: "How difficult do you find it to transition from an active or stimulated state into a relaxed state?",
@@ -238,6 +280,7 @@
               "Not difficult at all"
             ]
           },
+
           {
             id: "stress_symptoms",
             question: "Do your physical symptoms change when you experience stress, sensory overload or emotional dysregulation?",
@@ -250,34 +293,35 @@
               "Unsure"
             ]
           }
+
         ]
       },
-       
-{
-  title: "4. Circulation, heart rate and breathing",
-  description: "We would like to understand the circulation, heart rate and breathing-related symptoms you experience.",
-  questions: [
-    {
-      id: "circulation_heart_breathing",
-      question: "Which of the following circulation, heart rate or breathing-related symptoms do you experience?",
-      type: "checkbox",
-      options: [
-        "Blood pooling or swelling",
-        "Cold hands or feet",
-        "Tingling or numbness",
-        "Dizziness or Lightheadedness",
-        "High resting heart rate or heart Palpitations",
-        "Difficulty regulating heart rate after activity",
-        "Fluctuating heart rate",
-        "Shallow breathing or breathlessness",
-        "Chest tightness",
-        "Breathing changes during stress or nervous system dysregulation",
-        "Other",
-        "None of the above"
-      ]
-    }
-  ]
-},
+
+      {
+        title: "4. Circulation, heart rate and breathing",
+        description: "We would like to understand the circulation, heart rate and breathing-related symptoms you experience.",
+        questions: [
+
+          {
+            id: "circulation_heart_breathing",
+            question: "Which of the following circulation, heart rate or breathing-related symptoms do you experience?",
+            type: "checkbox",
+            options: [
+              "Blood pooling or swelling",
+              "Cold hands or feet",
+              "Tingling or numbness",
+              "Dizziness or Lightheadedness",
+              "High resting heart rate or heart Palpitations",
+              "Difficulty regulating heart rate after activity",
+              "Fluctuating heart rate",
+              "Shallow breathing or breathlessness",
+              "Chest tightness",
+              "Breathing changes during stress or nervous system dysregulation",
+              "Other",
+              "None of the above"
+            ]
+          },
+
           {
             id: "monitoring",
             question: "Do you currently monitor your heart rate, HRV or other physiological measurements?",
@@ -291,6 +335,7 @@
               "I do not currently monitor these measurements"
             ]
           }
+
         ]
       },
 
@@ -298,6 +343,7 @@
         title: "5. Existing products and spending",
         description: "We want to understand what you have already tried and where existing products may fall short.",
         questions: [
+
           {
             id: "products_tried",
             question: "Which products, devices or therapies have you tried to support your physical wellbeing?",
@@ -316,6 +362,7 @@
               "None of the above"
             ]
           },
+
           {
             id: "device_purchase",
             question: "Have you purchased a product or device specifically to help manage pain, circulation, recovery or nervous system-related symptoms?",
@@ -326,6 +373,7 @@
               "I have considered purchasing one"
             ]
           },
+
           {
             id: "frustrations",
             question: "What frustrates you most about the products or solutions currently available? Select up to 3.",
@@ -343,6 +391,7 @@
               "Other"
             ]
           },
+
           {
             id: "spending",
             question: "Approximately how much have you spent on wellness devices, products or therapies in the past 12 months?",
@@ -357,6 +406,7 @@
               "More than €2,000"
             ]
           }
+
         ]
       },
 
@@ -364,6 +414,7 @@
         title: "6. Introducing BISHSTIM",
         description: "BISHSTIM is exploring a premium physical wellness product ecosystem combining wearable technology and PEMF technology. The concept is intended to explore multiple areas of physical wellbeing rather than focusing on activity tracking alone. Its potential benefits have not yet been established.",
         questions: [
+
           {
             id: "concept_interest",
             question: "How interested would you be in a physical wellness product designed with people living with chronic illnesses and disabilities",
@@ -377,6 +428,7 @@
               "Unsure"
             ]
           },
+
           {
             id: "potential_benefits",
             question: "Which potential areas of support would be most valuable to you? Select up to 3.",
@@ -394,6 +446,7 @@
               "Other"
             ]
           },
+
           {
             id: "appealing_features",
             question: "Which aspects of a wellness device appeals most to you?",
@@ -409,6 +462,7 @@
               "Other"
             ]
           },
+
           {
             id: "barriers",
             question: "What would make you hesitant about purchasing or using a product like BISHSTIM?",
@@ -424,6 +478,7 @@
               "Nothing in particular"
             ]
           }
+
         ]
       },
 
@@ -431,6 +486,7 @@
         title: "7. Purchase interest and final thoughts",
         description: "Finally, we would like to understand your purchasing interest and what would make a product like this worthwhile.",
         questions: [
+
           {
             id: "purchase_likelihood",
             question: "Based on the concept described, how likely would you be to consider purchasing BISHSTIM if it became available?",
@@ -444,6 +500,7 @@
               "I would need more information"
             ]
           },
+
           {
             id: "price",
             question: "What would you consider a reasonable one-time purchase price for a premium physical wellness product like BISHSTIM?",
@@ -460,38 +517,35 @@
               "Other"
             ]
           },
-          {
-           
 
-    id: "early_access",
-    question: "Would you be interested in joining the BISHSTIM early-access community to follow our development and provide feedback?",
-    type: "radio",
-    options: [
-      "Yes",
-      "Maybe",
-      "No"
-    ]
-  }
-          
-const earlyAccessQuestion = document.querySelector(
-  '[data-question-id="early_access"]'
-);
+          {
+            id: "early_access",
+            question: "Would you be interested in joining the BISHSTIM early-access community to follow our development and provide feedback?",
+            type: "radio",
+            options: [
+              "Yes",
+              "Maybe",
+              "No"
             ]
           },
+
           {
             id: "unmet_needs",
             question: "Is there a symptom, physical challenge or unmet need you wish existing wellness products addressed better?",
             type: "textarea",
             optional: true
           },
+
           {
             id: "confidence",
             question: "What would BISHSTIM need to demonstrate for you to feel confident considering the product?",
             type: "textarea",
             optional: true
           }
+
         ]
       }
+
     ];
 
     const form = document.getElementById("survey-form");
@@ -502,6 +556,7 @@ const earlyAccessQuestion = document.querySelector(
     const allQuestions = [];
 
     function createQuestion(q, index) {
+
       allQuestions.push(q);
 
       const questionDiv = document.createElement("div");
@@ -533,17 +588,22 @@ const earlyAccessQuestion = document.querySelector(
       }
 
       if (q.type === "textarea") {
+
         const textarea = document.createElement("textarea");
         textarea.name = q.id;
         textarea.placeholder = "Your answer...";
         textarea.rows = 4;
         textarea.addEventListener("input", updateProgress);
+
         questionDiv.appendChild(textarea);
+
       } else {
+
         const optionsContainer = document.createElement("div");
         optionsContainer.className = "options";
 
         q.options.forEach(option => {
+
           const label = document.createElement("label");
           label.className = "option";
 
@@ -554,10 +614,12 @@ const earlyAccessQuestion = document.querySelector(
 
           label.appendChild(input);
           label.appendChild(document.createTextNode(" " + option));
+
           optionsContainer.appendChild(label);
 
           // Add a custom textbox for every exact "Other" option.
           if (option.toLowerCase() === "other") {
+
             const otherContainer = document.createElement("div");
             otherContainer.className = "other-input";
             otherContainer.style.display = "none";
@@ -572,6 +634,7 @@ const earlyAccessQuestion = document.querySelector(
             optionsContainer.appendChild(otherContainer);
 
             input.addEventListener("change", () => {
+
               otherContainer.style.display =
                 input.checked ? "block" : "none";
 
@@ -580,13 +643,16 @@ const earlyAccessQuestion = document.querySelector(
               }
 
               updateProgress();
+
             });
 
             otherInput.addEventListener("input", updateProgress);
           }
 
           input.addEventListener("change", () => {
+
             if (q.type === "checkbox" && q.limit) {
+
               const selected = questionDiv.querySelectorAll(
                 'input[type="checkbox"]:checked'
               );
@@ -595,13 +661,17 @@ const earlyAccessQuestion = document.querySelector(
                 input.checked = false;
                 alert(`Please select no more than ${q.limit} options.`);
               }
+
             }
 
             updateProgress();
+
           });
+
         });
 
         questionDiv.appendChild(optionsContainer);
+
       }
 
       return questionDiv;
@@ -610,17 +680,20 @@ const earlyAccessQuestion = document.querySelector(
     let questionNumber = 0;
 
     sections.forEach(section => {
+
       const sectionDiv = document.createElement("section");
       sectionDiv.className = "survey-section";
 
       const sectionHeading = document.createElement("h2");
       sectionHeading.className = "section-heading";
       sectionHeading.textContent = section.title;
+
       sectionDiv.appendChild(sectionHeading);
 
       const description = document.createElement("p");
       description.className = "section-description";
       description.textContent = section.description;
+
       sectionDiv.appendChild(description);
 
       section.questions.forEach(q => {
@@ -629,36 +702,45 @@ const earlyAccessQuestion = document.querySelector(
       });
 
       questionsContainer.appendChild(sectionDiv);
+
     });
 
-    
-const earlyAccessQuestion = document.querySelector(
-  '[data-question-id="early_access"]'
-);
+    // TikTok link: opens when someone selects "Yes" for early access.
+    const earlyAccessQuestion = document.querySelector(
+      '[data-question-id="early_access"]'
+    );
 
-if (earlyAccessQuestion) {
-  const yesOption = earlyAccessQuestion.querySelector(
-    'input[type="radio"][value="Yes"]'
-  );
+    if (earlyAccessQuestion) {
 
-  if (yesOption) {
-    yesOption.addEventListener("change", () => {
-      if (yesOption.checked) {
-        window.open(
-          "https://www.tiktok.com/bishgosh/",
-          "_blank"
-        );
+      const yesOption = earlyAccessQuestion.querySelector(
+        'input[type="radio"][value="Yes"]'
+      );
+
+      if (yesOption) {
+
+        yesOption.addEventListener("change", () => {
+
+          if (yesOption.checked) {
+            window.open(
+              "https://www.tiktok.com/@bishgosh",
+              "_blank"
+            );
+          }
+
+        });
+
       }
-    });
-  }
-}
+
+    }
 
     function updateProgress() {
+
       const requiredQuestions = allQuestions.filter(q => !q.optional);
 
       let completed = 0;
 
       requiredQuestions.forEach(q => {
+
         const questionDiv = document.querySelector(
           `[data-question-id="${q.id}"]`
         );
@@ -666,15 +748,21 @@ if (earlyAccessQuestion) {
         if (!questionDiv) return;
 
         if (q.type === "textarea") {
+
           const textarea = questionDiv.querySelector("textarea");
+
           if (textarea && textarea.value.trim()) completed++;
+
         } else {
+
           const selected = questionDiv.querySelectorAll(
             'input[type="radio"]:checked, input[type="checkbox"]:checked'
           );
 
           if (selected.length > 0) completed++;
+
         }
+
       });
 
       const percentage = requiredQuestions.length
@@ -683,12 +771,15 @@ if (earlyAccessQuestion) {
 
       progressBar.style.width = percentage + "%";
       progressText.textContent = percentage + "% completed";
+
     }
 
     function collectAnswers() {
+
       const answers = {};
 
       allQuestions.forEach(q => {
+
         const questionDiv = document.querySelector(
           `[data-question-id="${q.id}"]`
         );
@@ -696,8 +787,10 @@ if (earlyAccessQuestion) {
         if (!questionDiv) return;
 
         if (q.type === "textarea") {
+
           const textarea = questionDiv.querySelector("textarea");
           answers[q.id] = textarea.value.trim();
+
           return;
         }
 
@@ -719,12 +812,14 @@ if (earlyAccessQuestion) {
         if (otherInput && otherInput.value.trim()) {
           answers[q.id + "_other"] = otherInput.value.trim();
         }
+
       });
 
       return answers;
     }
 
     form.addEventListener("submit", event => {
+
       event.preventDefault();
 
       const answers = collectAnswers();
@@ -744,9 +839,11 @@ if (earlyAccessQuestion) {
         top: 0,
         behavior: "smooth"
       });
+
     });
 
     updateProgress();
+
   </script>
 
 </body>
