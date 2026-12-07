@@ -1,75 +1,79 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Help shape BISHSTIM by sharing your experience of pain, circulation, heart rate, breathing and nervous system regulation." />
-  <title>BISHSTIM — Customer Research Survey</title>
+  <title>BISHSTIM | Wellness Research Survey</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+
   <main class="shell">
-    <header class="hero" id="hero">
+    <header class="hero">
       <div class="brand">BISHSTIM</div>
-      <h1>Help shape the future of BISHSTIM.</h1>
+      <h1>Help shape the future of physical wellness technology.</h1>
       <p class="intro">
-        We want to understand the physical challenges experienced by people
-        living with ADHD, hEDS, POTS and related conditions — including pain,
-        circulation, heart rate, breathing and nervous system regulation.
-        Your answers will help inform the development of a physical wellness
-        technology product.
+        We are researching the experiences of people living with ADHD,
+        hEDS, POTS and related chronic conditions to better understand
+        their physical wellness needs and the products that could support them.
       </p>
-      <p class="intro"><strong>This survey takes approximately 5–7 minutes.</strong></p>
+      <p class="intro">
+        This survey should take approximately 5–8 minutes.
+        Your responses will help us understand unmet needs, existing
+        solutions and interest in a potential BISHSTIM product.
+      </p>
     </header>
 
-    <div class="progress-wrap" id="progress-wrap" aria-label="Survey completion">
-      <div class="progress" id="progress"></div>
+    <div class="progress-wrap">
+      <div class="progress">
+        <div id="progress-bar"></div>
+      </div>
+      <p id="progress-text">0% completed</p>
     </div>
 
-    <form id="quiz">
+    <form id="survey-form">
       <div id="survey-questions"></div>
+
       <div class="actions">
-        <button type="submit">Submit responses</button>
+        <button type="submit" id="submit-button">
+          Submit responses
+        </button>
       </div>
     </form>
 
-    <div class="result" id="result" role="status" aria-live="polite">
-      <div class="result-icon" aria-hidden="true">✓</div>
-      <h2>Thank you for sharing.</h2>
-      <p>
-        Your experience helps inform BISHSTIM's product research and
-        development. We appreciate you taking the time to contribute.
-      </p>
+    <div class="disclaimer">
+      BISHSTIM is an early-stage product concept. This survey is for
+      market research only and is not a medical assessment.
+      The potential benefits of PEMF and the proposed BISHSTIM product
+      have not been established. Safety and effectiveness have not
+      been clinically established.
     </div>
 
-    <aside class="disclaimer" id="disclaimer">
-      <strong>Concept research only.</strong>
-      BISHSTIM is an early-stage product concept and is not currently
-      available for purchase. This survey is for market research, not
-      medical assessment. PEMF and any proposed effects on pain, circulation,
-      heart rate, breathing, inflammation or nervous system function should
-      not be assumed to be established. Safety and effectiveness have not
-      been established for the BISHSTIM concept. This survey does not provide
-      medical advice.
-    </aside>
+    <div class="result" id="thank-you" style="display:none;">
+      <h2>Thank you for your time!</h2>
+      <p>
+        Your responses have been recorded in this survey session.
+        Your feedback is valuable in helping shape the future of BISHSTIM.
+      </p>
+    </div>
   </main>
 
   <script>
     const sections = [
       {
-        title: "Section 1 — Understanding your health",
+        title: "1. Understanding your health",
+        description: "First, we would like to understand a little about your health experience.",
         questions: [
           {
-            q: "Which conditions have you been diagnosed with?",
-            name: "conditions",
+            id: "conditions",
+            question: "Have you been diagnosed with any of the following conditions?",
             type: "checkbox",
-            hint: "Select all that apply.",
             options: [
               "ADHD",
-              "Hypermobile Ehlers-Danlos syndrome (hEDS)",
-              "POTS",
-              "Other forms of dysautonomia",
+              "Hypermobile Ehlers-Danlos Syndrome (hEDS)",
+              "Postural Orthostatic Tachycardia Syndrome (POTS)",
+              "Other dysautonomia",
               "Hypermobility Spectrum Disorder (HSD)",
               "ME/CFS",
               "Fibromyalgia",
@@ -79,236 +83,252 @@
             ]
           },
           {
-            q: "How would you describe your overall physical health on a typical day?",
-            name: "overall_health",
+            id: "physical_health",
+            question: "How would you describe your typical physical health?",
             type: "radio",
             options: [
-              "Very good — I function relatively well",
-              "Good — I experience symptoms but manage them",
-              "Moderate — symptoms regularly affect my daily life",
-              "Poor — symptoms significantly limit my activities",
-              "Very poor — symptoms affect almost every aspect of my life"
+              "Generally good, with occasional symptoms",
+              "Manageable symptoms on most days",
+              "Frequent symptoms that affect daily life",
+              "Significant symptoms that limit daily activities",
+              "Symptoms fluctuate significantly"
             ]
           },
           {
-            q: "How frequently do you experience symptom flare-ups?",
-            name: "flare_frequency",
+            id: "flare_frequency",
+            question: "How often do you experience symptom flare-ups?",
             type: "radio",
             options: [
-              "Multiple times a day",
               "Daily",
               "Several times a week",
-              "Weekly",
-              "Monthly",
-              "My symptoms are relatively constant rather than episodic"
+              "About once a week",
+              "A few times a month",
+              "Occasionally",
+              "Rarely"
             ]
           }
         ]
       },
+
       {
-        title: "Section 2 — Pain and musculoskeletal health",
+        title: "2. Pain and musculoskeletal symptoms",
+        description: "We want to understand the physical discomfort and musculoskeletal symptoms you experience.",
         questions: [
           {
-            q: "How frequently do you experience physical pain?",
-            name: "pain_frequency",
+            id: "pain_frequency",
+            question: "How frequently do you experience physical pain or discomfort?",
             type: "radio",
             options: [
-              "Constantly",
-              "Daily",
+              "Every day",
               "Several times a week",
+              "About once a week",
+              "A few times a month",
               "Occasionally",
-              "Rarely"
+              "Never"
             ]
           },
           {
-            q: "Where do you experience the most discomfort?",
-            name: "pain_locations",
+            id: "pain_locations",
+            question: "Where do you most commonly experience pain or discomfort?",
             type: "checkbox",
-            hint: "Select all that apply.",
             options: [
-              "Joint pain",
-              "Muscle pain",
-              "Neck and shoulder tension",
-              "Back pain",
-              "Hip and pelvic pain",
+              "Joints",
+              "Muscles",
+              "Neck and shoulders",
+              "Back",
+              "Hips and pelvis",
               "Headaches or migraines",
-              "Widespread / whole-body pain",
-              "Nerve-related pain",
-              "Muscle stiffness",
+              "Widespread body pain",
+              "Nerve pain",
+              "Joint or muscle stiffness",
               "Other"
             ]
           },
           {
-            q: "How would you rate your typical pain intensity?",
-            name: "pain_intensity",
+            id: "pain_intensity",
+            question: "On a typical day when you experience pain, how intense is it?",
             type: "radio",
-            hint: "0 = no pain; 10 = worst imaginable pain.",
-            options: ["0","1","2","3","4","5","6","7","8","9","10"]
+            options: [
+              "0 – No pain",
+              "1–2 – Mild",
+              "3–4 – Moderate",
+              "5–6 – Noticeable and disruptive",
+              "7–8 – Severe",
+              "9–10 – Very severe"
+            ]
           },
           {
-            q: "Do you experience any of the following?",
-            name: "musculoskeletal_symptoms",
+            id: "musculoskeletal_symptoms",
+            question: "Which of the following physical symptoms do you experience?",
             type: "checkbox",
-            hint: "Select all that apply.",
             options: [
-              "Joint instability or frequent subluxations / dislocations",
+              "Joint instability",
+              "Subluxations or dislocations",
               "Muscle tightness or spasms",
               "Reduced joint stability",
               "Muscle fatigue",
-              "Delayed recovery following physical activity",
+              "Delayed recovery after activity",
               "Inflammation-related symptoms",
               "Swelling",
-              "Physical tension that is difficult to release",
+              "Persistent muscle tension",
+              "Other",
               "None of the above"
             ]
           },
           {
-            q: "How much does physical pain interfere with your daily activities?",
-            name: "pain_interference",
+            id: "pain_interference",
+            question: "How much does physical pain or discomfort interfere with your daily life?",
             type: "radio",
             options: [
-              "1 — Not at all",
-              "2 — A little",
-              "3 — Moderately",
-              "4 — A lot",
-              "5 — Severely"
+              "Not at all",
+              "A little",
+              "Moderately",
+              "Significantly",
+              "Extremely"
             ]
           }
         ]
       },
+
       {
-        title: "Section 3 — Nervous system regulation",
+        title: "3. Nervous system regulation",
+        description: "These questions explore how your body responds to stress, stimulation and rest.",
         questions: [
           {
-            q: "Do you feel that your nervous system is frequently dysregulated or stuck in a heightened state of alert?",
-            name: "nervous_system_state",
+            id: "dysregulation",
+            question: "Do you often feel that your nervous system is dysregulated or in a heightened state of alert?",
             type: "radio",
             options: [
-              "Yes, almost constantly",
-              "Yes, frequently",
-              "Occasionally",
+              "Very often",
+              "Often",
+              "Sometimes",
               "Rarely",
-              "No",
-              "I'm not sure"
+              "Never",
+              "Unsure"
             ]
           },
           {
-            q: "Which experiences do you associate with nervous system dysregulation?",
-            name: "nervous_system_experiences",
+            id: "regulation_experiences",
+            question: "Which of the following experiences do you recognise?",
             type: "checkbox",
-            hint: "Select all that apply.",
             options: [
-              "Feeling constantly on edge or hyperalert",
+              "Feeling constantly alert or on edge",
               "Difficulty calming down after stress or stimulation",
               "Sensory overload",
               "Difficulty transitioning from activity to rest",
               "Racing heart or palpitations",
               "Shallow or irregular breathing",
               "Muscle tension",
-              "Temperature regulation difficulties",
-              "Feeling physically exhausted but unable to settle",
+              "Difficulty regulating body temperature",
+              "Feeling exhausted but unable to settle",
               "Difficulty sleeping",
               "Dizziness or lightheadedness",
-              "None of the above"
+              "Other"
             ]
           },
           {
-            q: "How difficult do you find it to transition from a heightened or overstimulated state into a calmer physical state?",
-            name: "transition_difficulty",
+            id: "rest_transition",
+            question: "How difficult do you find it to transition from an active or stimulated state into a relaxed state?",
             type: "radio",
             options: [
-              "1 — Very easy",
-              "2 — Somewhat easy",
-              "3 — Neither easy nor difficult",
-              "4 — Difficult",
-              "5 — Extremely difficult"
+              "Very difficult",
+              "Difficult",
+              "Sometimes difficult",
+              "Not particularly difficult",
+              "Not difficult at all"
             ]
           },
           {
-            q: "Do you notice changes in your physical symptoms when you experience stress, sensory overload or emotional dysregulation?",
-            name: "stress_symptoms",
+            id: "stress_symptoms",
+            question: "Do your physical symptoms change when you experience stress, sensory overload or emotional dysregulation?",
             type: "radio",
             options: [
-              "Yes, symptoms become significantly worse",
-              "Yes, symptoms sometimes worsen",
-              "No noticeable relationship",
-              "I'm unsure"
+              "Yes, significantly",
+              "Yes, somewhat",
+              "Sometimes",
+              "No noticeable change",
+              "Unsure"
             ]
           }
         ]
       },
+
       {
-        title: "Section 4 — Circulation, heart rate and breathing",
+        title: "4. Circulation, heart rate and breathing",
+        description: "We would like to understand any circulation, cardiovascular or breathing-related experiences.",
         questions: [
           {
-            q: "Do you experience any circulation-related symptoms?",
-            name: "circulation_symptoms",
+            id: "circulation_symptoms",
+            question: "Do you experience any of the following circulation-related symptoms?",
             type: "checkbox",
-            hint: "Select all that apply.",
             options: [
-              "Blood pooling in legs or feet",
+              "Blood pooling",
               "Cold hands or feet",
-              "Discolouration of extremities",
-              "Swelling in hands or feet",
+              "Discolouration of hands, feet or legs",
+              "Swelling",
               "Tingling or numbness",
               "Dizziness when standing",
               "Lightheadedness",
+              "Other",
               "None of the above"
             ]
           },
           {
-            q: "Do you experience heart-rate-related symptoms?",
-            name: "heart_rate_symptoms",
+            id: "heart_rate",
+            question: "Do you experience any of the following heart-rate-related symptoms?",
             type: "checkbox",
-            hint: "Select all that apply.",
             options: [
-              "Resting heart rate that feels unusually high",
-              "Significant increase in heart rate when standing",
-              "Heart palpitations",
+              "High resting heart rate",
+              "Heart rate increases significantly when standing",
+              "Palpitations",
               "Difficulty regulating heart rate after activity",
-              "Heart-rate fluctuations throughout the day",
+              "Fluctuating heart rate",
+              "Other",
               "None of the above"
             ]
           },
           {
-            q: "Do you experience breathing-related difficulties?",
-            name: "breathing_symptoms",
+            id: "breathing",
+            question: "Do you experience any of the following breathing-related symptoms?",
             type: "checkbox",
-            hint: "Select all that apply.",
             options: [
               "Shallow breathing",
-              "Difficulty taking a satisfying deep breath",
-              "Breathlessness during everyday activities",
+              "Difficulty taking a deep breath",
+              "Breathlessness",
               "Chest tightness",
-              "Breathing changes during periods of stress or dysregulation",
-              "No noticeable breathing difficulties"
+              "Breathing changes during stress or nervous system dysregulation",
+              "Other",
+              "No breathing difficulties"
             ]
           },
           {
-            q: "Do you currently monitor your heart rate, HRV or other physiological measurements?",
-            name: "monitoring",
-            type: "radio",
+            id: "monitoring",
+            question: "Do you currently monitor your heart rate, HRV or other physiological measurements?",
+            type: "checkbox",
             options: [
-              "Yes, daily",
-              "Yes, occasionally",
-              "No, but I would like to",
-              "No, I'm not interested"
+              "Apple Watch",
+              "Oura Ring",
+              "Garmin",
+              "Another wearable",
+              "Other monitoring device",
+              "I do not currently monitor these measurements"
             ]
           }
         ]
       },
+
       {
-        title: "Section 5 — Current symptom-management tools and spending",
+        title: "5. Existing products and spending",
+        description: "We want to understand what you have already tried and where existing products may fall short.",
         questions: [
           {
-            q: "Which products, devices or therapies have you tried?",
-            name: "products_therapies",
+            id: "products_tried",
+            question: "Which products, devices or therapies have you tried to support your physical wellbeing?",
             type: "checkbox",
-            hint: "Select all that apply.",
             options: [
               "Apple Watch",
               "Oura Ring",
-              "Garmin or other fitness wearable",
+              "Garmin or another wearable",
               "PEMF devices",
               "Red light therapy",
               "Compression garments",
@@ -317,43 +337,41 @@
               "Heat therapy",
               "Cold therapy",
               "Physiotherapy",
-              "Breathwork or nervous system regulation techniques",
+              "Breathwork tools or devices",
               "Other",
-              "None"
+              "None of the above"
             ]
           },
           {
-            q: "Have you ever purchased a device specifically to help manage pain, circulation, muscle recovery or nervous system-related symptoms?",
-            name: "purchased_device",
+            id: "device_purchase",
+            question: "Have you purchased a product or device specifically to help manage pain, circulation, recovery or nervous system-related symptoms?",
             type: "radio",
             options: [
-              "Yes, several",
-              "Yes, one",
-              "No, but I've considered it",
-              "No"
+              "Yes",
+              "No",
+              "I have considered purchasing one"
             ]
           },
           {
-            q: "What frustrates you most about existing solutions?",
-            name: "solution_frustrations",
+            id: "frustrations",
+            question: "What frustrates you most about the products or solutions currently available? Select up to 3.",
             type: "checkbox",
             limit: 3,
-            hint: "Select up to three.",
             options: [
               "They only address one symptom at a time",
-              "They don't address my underlying physical discomfort",
+              "They do not adequately address physical discomfort",
               "They are difficult to use consistently",
               "They are uncomfortable or impractical",
               "They are too expensive",
-              "I haven't found anything designed for my specific conditions",
-              "I struggle to find products that accommodate my physical limitations",
-              "I don't feel existing products address my needs",
+              "They are not designed with my condition in mind",
+              "They do not accommodate my physical limitations",
+              "They do not meet my needs",
               "Other"
             ]
           },
           {
-            q: "Approximately how much have you spent on devices, products and therapies for symptom management in the past 12 months?",
-            name: "annual_spend",
+            id: "spending",
+            question: "Approximately how much have you spent on wellness devices, products or therapies in the past 12 months?",
             type: "radio",
             options: [
               "€0",
@@ -367,89 +385,93 @@
           }
         ]
       },
+
       {
-        title: "Section 6 — Introducing BISHSTIM",
+        title: "6. Introducing BISHSTIM",
+        description: "BISHSTIM is exploring a premium physical wellness product ecosystem combining wearable technology and PEMF technology. The concept is intended to explore multiple areas of physical wellbeing rather than focusing on activity tracking alone. Its potential benefits have not yet been established.",
         questions: [
           {
-            q: "How interested would you be in a physical product specifically designed with the needs of people with ADHD, hEDS, POTS and related conditions in mind?",
-            name: "product_interest",
+            id: "concept_interest",
+            question: "How interested would you be in a physical wellness product designed with people living with ADHD, hEDS, POTS and related conditions in mind?",
             type: "radio",
             options: [
-              "1 — Not interested",
-              "2 — Slightly interested",
-              "3 — Moderately interested",
-              "4 — Very interested",
-              "5 — Extremely interested"
+              "Extremely interested",
+              "Very interested",
+              "Moderately interested",
+              "Slightly interested",
+              "Not interested",
+              "Unsure"
             ]
           },
           {
-            q: "Which potential benefits would be most valuable to you?",
-            name: "potential_benefits",
+            id: "potential_benefits",
+            question: "Which potential areas of support would be most valuable to you? Select up to 3.",
             type: "checkbox",
             limit: 3,
-            hint: "Select up to three.",
             options: [
-              "Supporting physical comfort and pain management",
-              "Supporting circulation and peripheral blood flow",
-              "Supporting muscle relaxation and reducing physical tension",
-              "Supporting nervous system regulation",
-              "Supporting breathing and relaxation",
-              "Supporting physical recovery after activity",
-              "Helping manage physical symptoms associated with dysautonomia",
-              "An integrated wearable and physical wellness technology experience",
+              "Physical comfort and pain management",
+              "Circulation and peripheral blood flow",
+              "Muscle relaxation and tension",
+              "Nervous system regulation",
+              "Breathing and relaxation",
+              "Physical recovery",
+              "Support with dysautonomia-related symptoms",
+              "Integrated wearable and physical wellness technology",
               "Other"
             ]
           },
           {
-            q: "Which aspects of BISHSTIM would make you most interested in purchasing it?",
-            name: "purchase_appeal",
+            id: "appealing_features",
+            question: "Which aspects of the BISHSTIM concept appeal to you?",
             type: "checkbox",
-            hint: "Select all that apply.",
             options: [
               "PEMF technology",
               "Integration with wearable technology",
-              "Premium physical product design",
-              "Designed around the needs of chronic illness communities",
-              "Potential to address several areas of physical wellbeing",
-              "A combination of these"
+              "Premium product design",
+              "Designed with the chronic illness community in mind",
+              "Addressing several areas of physical wellbeing",
+              "The combination of different technologies",
+              "Other"
             ]
           },
           {
-            q: "What would stop you from purchasing BISHSTIM?",
-            name: "purchase_barriers",
+            id: "barriers",
+            question: "What would make you hesitant about purchasing or using a product like BISHSTIM?",
             type: "checkbox",
-            hint: "Select all that apply.",
             options: [
               "Price",
               "Lack of scientific evidence",
-              "Uncertainty about whether it would help my symptoms",
+              "Uncertainty about whether it would benefit me",
               "Safety concerns or contraindications",
               "Difficulty using it consistently",
-              "Concerns about compatibility with my conditions",
-              "Nothing — I would be very interested",
-              "Other"
+              "Compatibility with my existing devices",
+              "Other",
+              "Nothing in particular"
             ]
           }
         ]
       },
+
       {
-        title: "Section 7 — Purchase intent",
+        title: "7. Purchase interest and final thoughts",
+        description: "Finally, we would like to understand your purchasing interest and what would make a product like this worthwhile.",
         questions: [
           {
-            q: "If BISHSTIM were available today, how likely would you be to purchase it?",
-            name: "purchase_intent",
+            id: "purchase_likelihood",
+            question: "Based on the concept described, how likely would you be to consider purchasing BISHSTIM if it became available?",
             type: "radio",
             options: [
-              "1 — Definitely would not",
-              "2 — Probably would not",
-              "3 — Unsure",
-              "4 — Probably would",
-              "5 — Definitely would"
+              "Very likely",
+              "Likely",
+              "Neither likely nor unlikely",
+              "Unlikely",
+              "Very unlikely",
+              "I would need more information"
             ]
           },
           {
-            q: "What price range would you realistically consider for a premium physical BISHSTIM product?",
-            name: "purchase_price",
+            id: "price",
+            question: "What would you consider a reasonable one-time purchase price for a premium physical wellness product like BISHSTIM?",
             type: "radio",
             options: [
               "Under €100",
@@ -459,13 +481,13 @@
               "€750–€999",
               "€1,000–€1,499",
               "€1,500 or more",
-              "I would not consider purchasing",
-              "I'm not sure"
+              "I would not purchase",
+              "Unsure"
             ]
           },
           {
-            q: "Would you be interested in joining the BISHSTIM early-access community to hear about product development and launch?",
-            name: "early_access",
+            id: "early_access",
+            question: "Would you be interested in joining an early-access community to follow BISHSTIM's development and provide feedback?",
             type: "radio",
             options: [
               "Yes",
@@ -474,174 +496,244 @@
             ]
           },
           {
-            q: "What is the one physical symptom or challenge you wish there were a better solution for?",
-            name: "unmet_need",
+            id: "unmet_needs",
+            question: "Is there a symptom, physical challenge or unmet need you wish existing wellness products addressed better?",
             type: "textarea",
-            hint: "Optional — share as much or as little as you like."
+            optional: true
           },
           {
-            q: "What would BISHSTIM need to demonstrate for you to feel confident purchasing it?",
-            name: "confidence_requirements",
+            id: "confidence",
+            question: "What would BISHSTIM need to demonstrate for you to feel confident considering the product?",
             type: "textarea",
-            hint: "Optional — for example, evidence, safety information, usability or product demonstrations."
+            optional: true
           }
         ]
       }
     ];
 
-    const quiz = document.querySelector("#quiz");
-    const questionsContainer = document.querySelector("#survey-questions");
-    const hero = document.querySelector("#hero");
-    const progressWrap = document.querySelector("#progress-wrap");
-    const progress = document.querySelector("#progress");
-    const result = document.querySelector("#result");
-    const disclaimer = document.querySelector("#disclaimer");
+    const form = document.getElementById("survey-form");
+    const questionsContainer = document.getElementById("survey-questions");
+    const progressBar = document.getElementById("progress-bar");
+    const progressText = document.getElementById("progress-text");
 
-    function escapeHTML(value) {
-      return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[char]);
+    const allQuestions = [];
+
+    function createQuestion(q, index) {
+      allQuestions.push(q);
+
+      const questionDiv = document.createElement("div");
+      questionDiv.className = "question";
+      questionDiv.dataset.questionId = q.id;
+
+      const number = document.createElement("div");
+      number.className = "question-number";
+      number.textContent = `Question ${index + 1}`;
+
+      const heading = document.createElement("h3");
+      heading.textContent = q.question;
+
+      questionDiv.appendChild(number);
+      questionDiv.appendChild(heading);
+
+      if (q.limit) {
+        const hint = document.createElement("p");
+        hint.className = "question-hint";
+        hint.textContent = `Select up to ${q.limit} options.`;
+        questionDiv.appendChild(hint);
+      }
+
+      if (q.optional) {
+        const optional = document.createElement("p");
+        optional.className = "optional";
+        optional.textContent = "Optional";
+        questionDiv.appendChild(optional);
+      }
+
+      if (q.type === "textarea") {
+        const textarea = document.createElement("textarea");
+        textarea.name = q.id;
+        textarea.placeholder = "Your answer...";
+        textarea.rows = 4;
+        textarea.addEventListener("input", updateProgress);
+        questionDiv.appendChild(textarea);
+      } else {
+        const optionsContainer = document.createElement("div");
+        optionsContainer.className = "options";
+
+        q.options.forEach(option => {
+          const label = document.createElement("label");
+          label.className = "option";
+
+          const input = document.createElement("input");
+          input.type = q.type === "checkbox" ? "checkbox" : "radio";
+          input.name = q.id;
+          input.value = option;
+
+          label.appendChild(input);
+          label.appendChild(document.createTextNode(" " + option));
+          optionsContainer.appendChild(label);
+
+          // Add a custom textbox for every exact "Other" option.
+          if (option.toLowerCase() === "other") {
+            const otherContainer = document.createElement("div");
+            otherContainer.className = "other-input";
+            otherContainer.style.display = "none";
+
+            const otherInput = document.createElement("input");
+            otherInput.type = "text";
+            otherInput.name = q.id + "_other";
+            otherInput.placeholder = "Please specify...";
+            otherInput.className = "other-textbox";
+
+            otherContainer.appendChild(otherInput);
+            optionsContainer.appendChild(otherContainer);
+
+            input.addEventListener("change", () => {
+              otherContainer.style.display =
+                input.checked ? "block" : "none";
+
+              if (!input.checked) {
+                otherInput.value = "";
+              }
+
+              updateProgress();
+            });
+
+            otherInput.addEventListener("input", updateProgress);
+          }
+
+          input.addEventListener("change", () => {
+            if (q.type === "checkbox" && q.limit) {
+              const selected = questionDiv.querySelectorAll(
+                'input[type="checkbox"]:checked'
+              );
+
+              if (selected.length > q.limit) {
+                input.checked = false;
+                alert(`Please select no more than ${q.limit} options.`);
+              }
+            }
+
+            updateProgress();
+          });
+        });
+
+        questionDiv.appendChild(optionsContainer);
+      }
+
+      return questionDiv;
     }
 
     let questionNumber = 0;
 
     sections.forEach(section => {
-      const heading = document.createElement("div");
-      heading.className = "section-heading";
-      heading.innerHTML = `<h2>${escapeHTML(section.title)}</h2>`;
-      questionsContainer.appendChild(heading);
+      const sectionDiv = document.createElement("section");
+      sectionDiv.className = "survey-section";
 
-      section.questions.forEach(question => {
+      const sectionHeading = document.createElement("h2");
+      sectionHeading.className = "section-heading";
+      sectionHeading.textContent = section.title;
+      sectionDiv.appendChild(sectionHeading);
+
+      const description = document.createElement("p");
+      description.className = "section-description";
+      description.textContent = section.description;
+      sectionDiv.appendChild(description);
+
+      section.questions.forEach(q => {
         questionNumber++;
-
-        const wrapper = document.createElement("div");
-        wrapper.className = "question";
-
-        const number = String(questionNumber).padStart(2, "0");
-
-        if (question.type === "textarea") {
-          wrapper.innerHTML = `
-            <label class="question-label" for="${question.name}">
-              <span class="question-number">Question ${number}</span>
-              ${escapeHTML(question.q)}
-              <span class="optional">Optional</span>
-            </label>
-            <p class="question-hint">${escapeHTML(question.hint || "")}</p>
-            <textarea
-              id="${question.name}"
-              name="${question.name}"
-              placeholder="${escapeHTML(question.hint || "Your answer...")}"
-            ></textarea>
-          `;
-        } else {
-          const options = question.options.map(option => `
-            <label class="option">
-              <input
-                type="${question.type}"
-                name="${question.name}"
-                value="${escapeHTML(option)}"
-              />
-              <span>${escapeHTML(option)}</span>
-            </label>
-          `).join("");
-
-          const hint = question.hint
-            ? `<p class="question-hint">${escapeHTML(question.hint)}</p>`
-            : "";
-
-          const limitAttribute = question.limit
-            ? `data-limit="${question.limit}"`
-            : "";
-
-          wrapper.innerHTML = `
-            <fieldset ${limitAttribute}>
-              <legend>
-                <span class="question-number">Question ${number}</span>
-                ${escapeHTML(question.q)}
-              </legend>
-              ${hint}
-              <div class="options">
-                ${options}
-              </div>
-            </fieldset>
-          `;
-        }
-
-        questionsContainer.appendChild(wrapper);
+        sectionDiv.appendChild(createQuestion(q, questionNumber));
       });
-    });
 
-    const questions = [...quiz.querySelectorAll(".question")];
-
-    // Enforce checkbox selection limits.
-    quiz.querySelectorAll("fieldset[data-limit]").forEach(fieldset => {
-      const limit = Number(fieldset.dataset.limit);
-      const inputs = [...fieldset.querySelectorAll('input[type="checkbox"]')];
-
-      inputs.forEach(input => {
-        input.addEventListener("change", () => {
-          const checked = inputs.filter(item => item.checked);
-
-          if (checked.length > limit) {
-            input.checked = false;
-          }
-
-          updateProgress();
-        });
-      });
+      questionsContainer.appendChild(sectionDiv);
     });
 
     function updateProgress() {
-      const completed = questions.filter(question => {
-        const checked = question.querySelector(
-          "input[type='radio']:checked, input[type='checkbox']:checked"
+      const requiredQuestions = allQuestions.filter(q => !q.optional);
+
+      let completed = 0;
+
+      requiredQuestions.forEach(q => {
+        const questionDiv = document.querySelector(
+          `[data-question-id="${q.id}"]`
         );
 
-        const textarea = question.querySelector("textarea");
+        if (!questionDiv) return;
 
-        return Boolean(checked) || Boolean(textarea?.value.trim());
-      }).length;
+        if (q.type === "textarea") {
+          const textarea = questionDiv.querySelector("textarea");
+          if (textarea && textarea.value.trim()) completed++;
+        } else {
+          const selected = questionDiv.querySelectorAll(
+            'input[type="radio"]:checked, input[type="checkbox"]:checked'
+          );
 
-      const percentage = Math.round(
-        (completed / questions.length) * 100
-      );
+          if (selected.length > 0) completed++;
+        }
+      });
 
-      progress.style.width = `${percentage}%`;
+      const percentage = requiredQuestions.length
+        ? Math.round((completed / requiredQuestions.length) * 100)
+        : 0;
+
+      progressBar.style.width = percentage + "%";
+      progressText.textContent = percentage + "% completed";
     }
 
-    quiz.addEventListener("change", updateProgress);
-    quiz.addEventListener("input", updateProgress);
-
-    quiz.addEventListener("submit", event => {
-      event.preventDefault();
-
-      const formData = new FormData(quiz);
+    function collectAnswers() {
       const answers = {};
 
-      for (const [key, value] of formData.entries()) {
-        if (answers[key] === undefined) {
-          answers[key] = value;
-        } else if (Array.isArray(answers[key])) {
-          answers[key].push(value);
-        } else {
-          answers[key] = [answers[key], value];
+      allQuestions.forEach(q => {
+        const questionDiv = document.querySelector(
+          `[data-question-id="${q.id}"]`
+        );
+
+        if (!questionDiv) return;
+
+        if (q.type === "textarea") {
+          const textarea = questionDiv.querySelector("textarea");
+          answers[q.id] = textarea.value.trim();
+          return;
         }
-      }
 
-      // IMPORTANT:
-      // This static version does not transmit or save responses.
-      // Connect a survey storage service before publishing.
-      console.info("BISHSTIM survey responses (local only):", answers);
+        const selected = Array.from(
+          questionDiv.querySelectorAll(
+            'input[type="radio"]:checked, input[type="checkbox"]:checked'
+          )
+        ).map(input => input.value);
 
-      hero.style.display = "none";
-      progressWrap.style.display = "none";
-      quiz.style.display = "none";
-      disclaimer.style.display = "none";
-      result.style.display = "block";
+        answers[q.id] = q.type === "checkbox"
+          ? selected
+          : (selected[0] || "");
+
+        // Collect the custom text entered for "Other".
+        const otherInput = questionDiv.querySelector(
+          'input[name="' + q.id + '_other"]'
+        );
+
+        if (otherInput && otherInput.value.trim()) {
+          answers[q.id + "_other"] = otherInput.value.trim();
+        }
+      });
+
+      return answers;
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const answers = collectAnswers();
+
+      // Current version: responses are logged locally in the browser.
+      // Connect a form service or backend to save responses centrally.
+      console.info("BISHSTIM survey responses:", answers);
+
+      form.style.display = "none";
+      document.querySelector(".hero").style.display = "none";
+      document.querySelector(".progress-wrap").style.display = "none";
+      document.querySelector(".disclaimer").style.display = "none";
+
+      document.getElementById("thank-you").style.display = "block";
 
       window.scrollTo({
         top: 0,
@@ -651,5 +743,6 @@
 
     updateProgress();
   </script>
+
 </body>
 </html>
