@@ -196,7 +196,7 @@
         questions: [
           {
             id: "dysregulation",
-            question: "Do you often feel that your nervous system is dysregulated or in a heightened state of alert?",
+            question: "Do you often feel that your nervous system is dysregulated or in a state of fight or flight?",
             type: "radio",
             options: [
               "Very often",
@@ -220,7 +220,7 @@
               "Shallow or irregular breathing",
               "Muscle tension",
               "Difficulty regulating body temperature",
-              "Feeling exhausted but unable to settle",
+              "Feeling exhausted but unable to rest",
               "Difficulty sleeping",
               "Dizziness or lightheadedness",
               "Other"
@@ -252,55 +252,32 @@
           }
         ]
       },
-
-      {
-        title: "4. Circulation, heart rate and breathing",
-        description: "We would like to understand any circulation, cardiovascular or breathing-related experiences.",
-        questions: [
-          {
-            id: "circulation_symptoms",
-            question: "Do you experience any of the following circulation-related symptoms?",
-            type: "checkbox",
-            options: [
-              "Blood pooling",
-              "Cold hands or feet",
-              "Discolouration of hands, feet or legs",
-              "Swelling",
-              "Tingling or numbness",
-              "Dizziness when standing",
-              "Lightheadedness",
-              "Other",
-              "None of the above"
-            ]
-          },
-          {
-            id: "heart_rate",
-            question: "Do you experience any of the following heart-rate-related symptoms?",
-            type: "checkbox",
-            options: [
-              "High resting heart rate",
-              "Heart rate increases significantly when standing",
-              "Palpitations",
-              "Difficulty regulating heart rate after activity",
-              "Fluctuating heart rate",
-              "Other",
-              "None of the above"
-            ]
-          },
-          {
-            id: "breathing",
-            question: "Do you experience any of the following breathing-related symptoms?",
-            type: "checkbox",
-            options: [
-              "Shallow breathing",
-              "Difficulty taking a deep breath",
-              "Breathlessness",
-              "Chest tightness",
-              "Breathing changes during stress or nervous system dysregulation",
-              "Other",
-              "No breathing difficulties"
-            ]
-          },
+       
+{
+  title: "4. Circulation, heart rate and breathing",
+  description: "We would like to understand the circulation, heart rate and breathing-related symptoms you experience.",
+  questions: [
+    {
+      id: "circulation_heart_breathing",
+      question: "Which of the following circulation, heart rate or breathing-related symptoms do you experience?",
+      type: "checkbox",
+      options: [
+        "Blood pooling or swelling",
+        "Cold hands or feet",
+        "Tingling or numbness",
+        "Dizziness or Lightheadedness",
+        "High resting heart rate or heart Palpitations",
+        "Difficulty regulating heart rate after activity",
+        "Fluctuating heart rate",
+        "Shallow breathing or breathlessness",
+        "Chest tightness",
+        "Breathing changes during stress or nervous system dysregulation",
+        "Other",
+        "None of the above"
+      ]
+    }
+  ]
+},
           {
             id: "monitoring",
             question: "Do you currently monitor your heart rate, HRV or other physiological measurements?",
@@ -326,18 +303,15 @@
             question: "Which products, devices or therapies have you tried to support your physical wellbeing?",
             type: "checkbox",
             options: [
-              "Apple Watch",
-              "Oura Ring",
-              "Garmin or another wearable",
-              "PEMF devices",
-              "Red light therapy",
-              "Compression garments",
-              "Massage devices",
-              "TENS devices",
-              "Heat therapy",
-              "Cold therapy",
-              "Physiotherapy",
+              "BioTracker like Apple Watch, Oura Ring, Garmin or another wearable",
+              "PEMF devices or TENS Units",
+              "Red light therapy or Heat/Cold therapy",
+              "Compression garments, body braces, or other body supports",
+              "Massage devices or Massage Therapy",
+              "Physiotherapy, Chiropractor, or Osteotherapy",
+              "Acupuncture, Electroacupunture, or Energy Work",
               "Breathwork tools or devices",
+              "Yoga, Physical Therapy, or Mindfulnesss practices",
               "Other",
               "None of the above"
             ]
@@ -392,7 +366,7 @@
         questions: [
           {
             id: "concept_interest",
-            question: "How interested would you be in a physical wellness product designed with people living with ADHD, hEDS, POTS and related conditions in mind?",
+            question: "How interested would you be in a physical wellness product designed with people living with chronic illnesses and disabilities",
             type: "radio",
             options: [
               "Extremely interested",
@@ -422,15 +396,16 @@
           },
           {
             id: "appealing_features",
-            question: "Which aspects of the BISHSTIM concept appeal to you?",
+            question: "Which aspects of a wellness device appeals most to you?",
             type: "checkbox",
             options: [
               "PEMF technology",
-              "Integration with wearable technology",
-              "Premium product design",
-              "Designed with the chronic illness community in mind",
-              "Addressing several areas of physical wellbeing",
-              "The combination of different technologies",
+              "Integration into a wearable garment",
+              "Wireless & non-invasive",
+              "At home accessibility",
+              "Targets several areas of physical wellbeing",
+              "Focus on the nervous system",
+              "Autonomous care",
               "Other"
             ]
           },
@@ -440,11 +415,11 @@
             type: "checkbox",
             options: [
               "Price",
-              "Lack of scientific evidence",
               "Uncertainty about whether it would benefit me",
-              "Safety concerns or contraindications",
+              "Safety concerns",
+              "Results",
               "Difficulty using it consistently",
-              "Compatibility with my existing devices",
+              "Compatibility with my existing devices or recovery routine",
               "Other",
               "Nothing in particular"
             ]
@@ -482,7 +457,7 @@
               "€1,000–€1,499",
               "€1,500 or more",
               "I would not purchase",
-              "Unsure"
+              "Other"
             ]
           },
           {
