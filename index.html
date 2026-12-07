@@ -631,6 +631,28 @@ const earlyAccessQuestion = document.querySelector(
       questionsContainer.appendChild(sectionDiv);
     });
 
+    
+const earlyAccessQuestion = document.querySelector(
+  '[data-question-id="early_access"]'
+);
+
+if (earlyAccessQuestion) {
+  const yesOption = earlyAccessQuestion.querySelector(
+    'input[type="radio"][value="Yes"]'
+  );
+
+  if (yesOption) {
+    yesOption.addEventListener("change", () => {
+      if (yesOption.checked) {
+        window.open(
+          "https://www.instagram.com/YOUR_USERNAME/",
+          "_blank"
+        );
+      }
+    });
+  }
+}
+
     function updateProgress() {
       const requiredQuestions = allQuestions.filter(q => !q.optional);
 
