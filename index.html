@@ -461,13 +461,39 @@
             ]
           },
           {
-            id: "early_access",
-            question: "Would you be interested in joining an early-access community to follow BISHSTIM's development and provide feedback?",
-            type: "radio",
-            options: [
-              "Yes",
-              "Maybe",
-              "No"
+           
+
+    id: "early_access",
+    question: "Would you be interested in joining the BISHSTIM early-access community to follow our development and provide feedback?",
+    type: "radio",
+    options: [
+      "Yes",
+      "Maybe",
+      "No"
+    ]
+  }
+          
+const earlyAccessQuestion = document.querySelector(
+  '[data-question-id="early_access"]'
+);
+
+if (earlyAccessQuestion) {
+  const yesOption = earlyAccessQuestion.querySelector(
+    'input[type="radio"][value="Yes"]'
+  );
+
+  if (yesOption) {
+    yesOption.addEventListener("change", () => {
+      if (yesOption.checked) {
+        window.open(
+          "https://www.tiktok.com/bishgosh/",
+          "_blank"
+        );
+      }
+    });
+  }
+}
+
             ]
           },
           {
