@@ -1,108 +1,258 @@
-/* =========================
-   ✅ GOOGLE FONT IMPORTS
-========================= */
-@import url('https://fonts.googleapis.com/css2?family=Racing+Sans+One&family=Fredoka:wght@400;700&family=Sriracha&family=EB+Garamond:wght@400;700&display=swap');
+:root {
+  --ink: #18343a;
+  --muted: #64777a;
+  --line: #dfeae8;
+  --green: #58b89b;
+  --green-dark: #357f70;
+  --green-light: #edf8f4;
+  --blue: #609bc4;
+  --blue-light: #edf5fa;
+  --pink: #d56c91;
+  --pink-light: #fceff4;
+  --page: #f7faf9;
+  --white: #ffffff;
+}
 
-/* =========================
-   🔺 LOGO - (leave as is)
-========================= */
-.logo {
-  font-family: 'Racing Sans One', sans-serif;
-  font-size: 3.5rem;
-  color: #e00d0d;
-  text-shadow: 2px 2px 4px #ff83b3;
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    linear-gradient(135deg, var(--blue-light), var(--green-light) 55%, var(--pink-light));
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+.shell {
+  width: min(680px, calc(100% - 32px));
+  margin: 24px auto;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 14px 45px rgba(24, 52, 58, 0.08);
+}
+
+.hero {
+  padding: 36px 32px 28px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--blue-light), var(--green-light));
+}
+
+.brand {
+  color: var(--green-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  letter-spacing: 1px;
 }
 
-/* =========================
-   🔻 BODY TEXT
-========================= */
-body, p, li, div {
-  font-family: 'EB Garamond', serif; /* keeping this elegant serif you liked */
-  font-size: 1rem;
-  color: #222;
-  line-height: 1.7;
-}
-
-/* =========================
-   🎀 MAIN PAGE TITLES (e.g. GIRTH QUENCHER)
-========================= */
 h1 {
-  font-family: 'Racing Sans One', sans-serif;
-  color: hotpink;
-  font-size: 2.8rem;
-  letter-spacing: 2px;
-  text-shadow: 2px 2px 4px rgb(246, 142, 198);
+  max-width: 520px;
+  margin: 14px auto 12px;
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+}
+
+.intro {
+  max-width: 540px;
+  margin: 0 auto;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.progress-wrap {
+  height: 6px;
+  background: #edf2f1;
+}
+
+.progress {
+  width: 10%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--green), var(--pink));
+  transition: width 180ms ease;
+}
+
+form {
+  padding: 32px;
+}
+
+.question {
+  margin: 0 0 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.question:last-of-type {
+  border-bottom: 0;
+}
+
+.question-number {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--pink);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-/* =========================
-   💖 HEADERS (e.g. section 3 title)
-========================= */
-h2 {
-  font-family: 'Racing Sans One', sans-serif; /* For numbered sections like “3. Circular…” */
-  color: rgb(253, 55, 161);
-  font-weight: 700;
-  text-shadow: 1px 1px 2px pink;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+legend,
+.question-label {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 1.08rem;
+  font-weight: 750;
+  line-height: 1.4;
 }
 
-h3 {
-  font-family: 'Racing Sans One', sans-serif; /* For headers like “References & Inspiration” */
-  color: #e0008c;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  text-shadow: 1px 1px 2px #ffc0e0;
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
 }
 
-/* =========================
-   🧠 SUBSECTION HEADINGS (e.g. “Vivienne Westwood Works”)
-========================= */
-h4 {
-  font-family: 'Racing Sans One', serif; /* You liked this – we’re keeping it here */
-  font-weight: bold;
-  font-size: 1.1rem;
-  color: #111;
+.options {
+  display: grid;
+  gap: 10px;
 }
 
-/* =========================
-   💅 TOC SIDEBAR MENU ITEMS
-========================= */
-.md-nav__link, .sidebar-menu li {
-  font-family: 'Racing Sans One', sans-serif; /* Use Sriracha for fun TOC titles */
-  font-size: 1.1rem;
-  color: #fc2c9b;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  transition: color 0.3s ease;
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border 150ms ease, background 150ms ease;
 }
 
-.md-nav__link:hover {
-  color: #ff70b5;
+.option:hover {
+  border-color: var(--blue);
+  background: var(--blue-light);
 }
 
-/* =========================
-   ✨ LABELS / TAG BUBBLES
-========================= */
-.label {
-  display: inline-block;
-  background: #ffd8e3;
-  color: #ff1986;
-  font-family: 'Racing Sans One', sans-serif;
-  font-weight: 600;
-  text-transform: uppercase;
-  font-size: 0.8rem;
-  padding: 5px 10px;
-  border-radius: 999px;
-  letter-spacing: 1px;
-  margin: 5px 5px 10px 0;
-  box-shadow: 2px 2px 0 #ff6ba6;
-  border: 1px solid #ffc7df;
+.option:has(input:checked) {
+  border-color: var(--green);
+  background: var(--green-light);
 }
 
-.label::before {
-  content: "💖 ";
+input[type="radio"],
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--green-dark);
+}
+
+textarea {
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--page);
+  font: inherit;
+  line-height: 1.5;
+}
+
+textarea:focus {
+  border-color: var(--blue);
+  outline: 3px solid rgba(96, 155, 196, 0.15);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+button {
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--white);
+  background: var(--green-dark);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2c6c61;
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(96, 155, 196, 0.45);
+  outline-offset: 3px;
+}
+
+.disclaimer {
+  margin: 0 32px 32px;
+  padding: 16px;
+  border-radius: 10px;
+  color: #59696b;
+  background: var(--page);
+  border: 1px solid var(--line);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.result {
+  display: none;
+  padding: 40px 32px;
+  text-align: center;
+}
+
+.result-icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 16px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--green-dark);
+  background: var(--green-light);
+  font-size: 1.5rem;
+}
+
+.result h2 {
+  margin: 0 0 10px;
+  font-size: 1.8rem;
+}
+
+.result p {
+  max-width: 480px;
+  margin: 0 auto;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 520px) {
+  .shell {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .hero,
+  form,
+  .result {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .disclaimer {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
 }
