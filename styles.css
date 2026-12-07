@@ -122,6 +122,25 @@ fieldset {
   gap: 10px;
 }
 
+.other-input {
+  margin: 8px 0 16px 28px;
+}
+
+.other-textbox {
+  width: 100%;
+  max-width: 400px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.other-textbox:focus {
+  outline: none;
+  border-color: #777;
+}
+
 .option {
   display: flex;
   align-items: flex-start;
