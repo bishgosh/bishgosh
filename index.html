@@ -476,24 +476,6 @@
 const earlyAccessQuestion = document.querySelector(
   '[data-question-id="early_access"]'
 );
-
-if (earlyAccessQuestion) {
-  const yesOption = earlyAccessQuestion.querySelector(
-    'input[type="radio"][value="Yes"]'
-  );
-
-  if (yesOption) {
-    yesOption.addEventListener("change", () => {
-      if (yesOption.checked) {
-        window.open(
-          "https://www.tiktok.com/bishgosh/",
-          "_blank"
-        );
-      }
-    });
-  }
-}
-
             ]
           },
           {
