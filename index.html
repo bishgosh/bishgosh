@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -61,8 +60,7 @@
     </form>
 
     <div class="disclaimer">
-      This survey is for
-      market research only and is NOT a medical assessment. 
+      This survey is for market research only and is NOT a medical assessment.
     </div>
 
     <div class="result" id="thank-you" style="display:none;">
@@ -188,8 +186,10 @@
               "7–8 – Severe",
               "9–10 – Very severe"
             ]
-          },
+          }
 
+        ]
+      },
 
       {
         title: "3. Nervous system regulation",
@@ -495,8 +495,9 @@
             question: "What would BISHSTIM need to demonstrate for you to feel confident considering the product?",
             type: "textarea",
             optional: true
-          }
-   {
+          },
+
+          {
             id: "early_access",
             question: "Would you be interested in joining the BISHSTIM early-access community to follow our development and provide feedback?",
             type: "radio",
@@ -505,8 +506,8 @@
               "Maybe",
               "No"
             ]
-          },
-          
+          }
+
         ]
       }
 
@@ -581,7 +582,6 @@
 
           optionsContainer.appendChild(label);
 
-          // Add a custom textbox for every exact "Other" option.
           if (option.toLowerCase() === "other") {
 
             const otherContainer = document.createElement("div");
@@ -798,23 +798,32 @@
       }
 
       const answers = collectAnswers();
+
       submitButton.disabled = true;
       submitButton.textContent = "Submitting...";
       statusMessage.textContent = "";
 
       try {
-        const response = await fetch("https://bishgosh.vm8mwyd4cj.workers.dev/", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({ answers })
-        });
+
+        const response = await fetch(
+          "https://bishgosh.vm8mwyd4cj.workers.dev/",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ answers })
+          }
+        );
 
         const result = await response.json().catch(() => ({}));
 
         if (!response.ok || !result.success) {
-          throw new Error(result.error || result.details || "Your response could not be saved. Please try again.");
+          throw new Error(
+            result.error ||
+            result.details ||
+            "Your response could not be saved. Please try again."
+          );
         }
 
         form.style.display = "none";
@@ -829,11 +838,17 @@
         });
 
       } catch (error) {
+
         console.error("BISHSTIM submission error:", error);
-        statusMessage.textContent = error.message || "Something went wrong. Please try again.";
+
+        statusMessage.textContent =
+          error.message || "Something went wrong. Please try again.";
+
         statusMessage.style.color = "#b00020";
+
         submitButton.disabled = false;
         submitButton.textContent = "Submit responses";
+
       }
 
     });
