@@ -78,7 +78,7 @@
     const sections = [
 
       {
-        title: "1. Understanding your health",
+        title: "Understanding your health",
         description: "First, we would like to understand a little about your health experience.",
         questions: [
 
@@ -95,9 +95,9 @@
               "Asthma, Chronic Obstructive Pulmonary Disease (COPD), Pulmonary Fibrosis, or any other respiratory condition",
               "Diabetes, Thyroid Disorders, PCOS, Graves' Disease, or any other Metabolic/Endocrine condition",
               "Chrohn's Disease, Celiac Disease, IBS, or any other Gastrointestinal condition",
-              "No chronic condition but I have recovered from a major injury or surgery/procedure",
-              "No chronic condition but I have recovered from a major illness",
-              "No official diagnosis but undergoing evaluation",
+              "I have recovered from an injury or surgery/procedure but I do not have any chronic condition",
+              "I have recovered from a acute illness but I do not have any chronic condition",
+              "No official diagnosis but undergoing evaluation or suspect I may have an underlying condition",
               "Other"
             ]
           },
@@ -136,7 +136,7 @@
       },
 
       {
-        title: "2. Pain and musculoskeletal symptoms",
+        title: "Pain and physical symptoms",
         description: "We want to understand the physical pain or discomfort you experience.",
         questions: [
 
@@ -145,13 +145,12 @@
             question: "How frequently do you experience physical pain or discomfort?",
             type: "radio",
             options: [
-              "Every day",
-              "Several times a week",
-              "About once a week",
-              "A few times a month",
-              "A few times a year",
-              "When I'm sick",
-              "When I'm injured",
+              "Constantly",
+              "Daily",
+              "Weekly",
+              "Monthly",
+              "Yearly",
+              "Only when I'm sick or injured",
               "Never"
             ]
           },
@@ -192,25 +191,11 @@
       },
 
       {
-        title: "3. Nervous system regulation",
+        title: "Nervous system regulation",
         description: "These questions explore how your body responds to stress, stimulation and rest.",
         questions: [
 
-          {
-            id: "dysregulation",
-            question: "Do you often feel that your nervous system is dysregulated or in a state of fight or flight?",
-            type: "radio",
-            options: [
-              "Constantly",
-              "Daily",
-              "Weekly",
-              "Monthly",
-              "Yearly",
-              "Never"
-            ]
-          },
-
-          {
+           {
             id: "regulation_experiences",
             question: "Which of the following have you experienced?",
             type: "checkbox",
@@ -230,6 +215,22 @@
               "I don't typically experience nervous system dysregulation"
             ]
           },
+          
+          {
+            id: "dysregulation",
+            question: "Do you often feel that your nervous system is dysregulated or in a state of fight or flight?",
+            type: "radio",
+            options: [
+              "Constantly",
+              "Daily",
+              "Weekly",
+              "Monthly",
+              "Yearly",
+              "Only when I'm sick or injured",
+              "Never"
+            ]
+          },
+
 
           {
             id: "rest_transition",
@@ -246,7 +247,7 @@
 
           {
             id: "stress_symptoms",
-            question: "Do your physical symptoms change when you experience stress, sensory overload or emotional dysregulation?",
+            question: "Do your physical symptoms worsen when you experience stress or nervous system dysregulation?",
             type: "radio",
             options: [
               "Yes, significantly",
@@ -261,13 +262,13 @@
       },
 
       {
-        title: "4. Circulation, heart rate and breathing",
+        title: "Circulation, heart rate and breathing",
         description: "We would like to understand the blood circulation, heart rate and breathing-related symptoms you experience.",
         questions: [
 
           {
             id: "circulation_heart_breathing",
-            question: "Which of the following circulation, heart rate or breathing-related symptoms do you experience?",
+            question: "Which of the following symptoms have you experienced?",
             type: "checkbox",
             options: [
               "Blood pooling or body swelling",
@@ -285,9 +286,14 @@
             ]
           },
 
+              {
+        title: "Existing products and spending",
+        description: "We want to understand what you have already tried for symptom management and recovery.",
+        questions: [
+          
           {
             id: "monitoring",
-            question: "How do you currently monitor/track your health or symptoms?",
+            question: "How do you currently monitor/track your health, symptoms and recovery?",
             type: "checkbox",
             options: [
               "Apple Watch, Oura Ring, Garmin or any other biotracking wearable",
@@ -301,11 +307,6 @@
 
         ]
       },
-
-      {
-        title: "5. Existing products and spending",
-        description: "We want to understand what you have already tried and where existing products may fall short.",
-        questions: [
 
           {
             id: "products_tried",
@@ -375,7 +376,7 @@
       },
 
       {
-        title: "6. BioTech PEMF Wearable Garments",
+        title: "BioTech PEMF Wearable Garments",
         description: "PEMF technology as an active undergarment set (tank top & spandex).",
         questions: [
 
@@ -449,7 +450,7 @@
       },
 
       {
-        title: "7. Purchase interest and final thoughts",
+        title: "Purchase interest and final thoughts",
         description: "Finally, we would like to understand your purchasing interest and what would make a product like this worthwhile.",
         questions: [
 
