@@ -63,13 +63,34 @@
       This survey is for market research only and is NOT a medical assessment.
     </div>
 
-    <div class="result" id="thank-you" style="display:none;">
-      <h2>Thank you for your time!</h2>
-      <p>
-        Your responses have been saved successfully.
-        Your feedback is valuable in helping shape the future of BISHSTIM.
-      </p>
-    </div>
+  <div class="result" id="thank-you" style="display:none;">
+  <h2>Thank you for taking the survey!</h2>
+  <p>
+    Your responses have been saved successfully. Your feedback is valuable
+    in helping shape the future of BISHSTIM.
+  </p>
+
+  <h3>Follow us on social media</h3>
+  <p>
+    Follow us to keep up with our development journey.
+  </p>
+
+  <p>
+    <a href="https://www.tiktok.com/@bishgosh"
+       target="_blank"
+       rel="noopener noreferrer">
+       TikTok — @bishgosh
+    </a>
+  </p>
+
+  <p>
+    <a href="https://www.instagram.com/bishgosh/"
+       target="_blank"
+       rel="noopener noreferrer">
+       Instagram — @bishgosh
+    </a>
+  </p>
+</div>
 
   </main>
 
@@ -508,7 +529,6 @@
               "No"
             ]
           }
-
         ]
       }
 
@@ -670,34 +690,7 @@
 
     });
 
-    // TikTok link: opens when someone selects "Yes" for early access.
-    const earlyAccessQuestion = document.querySelector(
-      '[data-question-id="early_access"]'
-    );
-
-    if (earlyAccessQuestion) {
-
-      const yesOption = earlyAccessQuestion.querySelector(
-        'input[type="radio"][value="Yes"]'
-      );
-
-      if (yesOption) {
-
-        yesOption.addEventListener("change", () => {
-
-          if (yesOption.checked) {
-            window.open(
-              "https://www.tiktok.com/@bishgosh",
-              "_blank"
-            );
-          }
-
-        });
-
-      }
-
-    }
-
+ 
     function updateProgress() {
 
       const requiredQuestions = allQuestions.filter(q => !q.optional);
