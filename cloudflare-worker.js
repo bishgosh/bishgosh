@@ -1,119 +1,527 @@
-/**
- * BISHSTIM survey -> Airtable bridge
- *
- * Deploy as a Cloudflare Worker.
- * Configure Worker variables:
- *   AIRTABLE_TOKEN  (Secret; Airtable PAT with data.records:write access to BISHSTIM base)
- *   ALLOWED_ORIGIN  (Variable; exact origin of the GitHub Pages site, e.g. https://bishgosh.github.io)
- */
+
+/*
+====================================================
+ BISHSTIM - CLOUDFLARE WORKER
+ Survey submission -> Airtable
+====================================================
+
+ REQUIRED CLOUDFLARE ENVIRONMENT VARIABLES:
+
+ 1. AIRTABLE_TOKEN
+    Type: Secret
+    Your Airtable Personal Access Token.
+
+ 2. ALLOWED_ORIGIN
+    Type: Variable
+    https://bishgosh.github.io
+
+ NEVER put your Airtable token in index.html.
+
+====================================================
+*/
 
 const AIRTABLE_BASE_ID = "appSeVQHCpD10Kfqj";
 const AIRTABLE_TABLE_ID = "tblG0mY6lyxoc1wHA";
 
+const AIRTABLE_API_URL =
+  `https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/${AIRTABLE_TABLE_ID}`;
+
+
+/* ================================================
+   SURVEY FIELD GROUPS
+================================================ */
+
 const GROUPS = {
-  "Health & Conditions": ["conditions", "conditions_other", "physical_health", "flare_frequency"],
-  "Pain & Musculoskeletal Symptoms": ["pain_frequency", "pain_locations", "pain_locations_other", "pain_intensity", "musculoskeletal_symptoms", "musculoskeletal_symptoms_other", "pain_interference"],
-  "Nervous System Regulation": ["dysregulation", "regulation_experiences", "regulation_experiences_other", "rest_transition", "stress_symptoms"],
-  "Circulation, Heart Rate & Breathing": ["circulation_heart_breathing", "circulation_heart_breathing_other", "monitoring"],
-  "Existing Products & Spending": ["products_tried", "products_tried_other", "device_purchase", "frustrations", "frustrations_other", "spending"],
-  "BISHSTIM Concept Feedback": ["concept_interest", "potential_benefits", "potential_benefits_other", "appealing_features", "appealing_features_other", "barriers", "barriers_other"],
-  "Purchase Interest & Final Thoughts": ["purchase_likelihood", "price", "price_other", "early_access", "unmet_needs", "confidence"]
+
+  "Health & Conditions": [
+    "conditions",
+    "conditions_other",
+    "physical_health",
+    "flare_frequency"
+  ],
+
+  "Pain & Musculoskeletal Symptoms": [
+    "pain_frequency",
+    "pain_locations",
+    "pain_locations_other",
+    "pain_intensity"
+  ],
+
+  "Nervous System Regulation": [
+    "dysregulation",
+    "regulation_experiences",
+    "regulation_experiences_other",
+    "rest_transition",
+    "stress_symptoms"
+  ],
+
+  "Circulation, Heart Rate & Breathing": [
+    "circulation_heart_breathing",
+    "circulation_heart_breathing_other"
+  ],
+
+  "Existing Products & Spending": [
+    "monitoring",
+    "products_tried",
+    "products_tried_other",
+    "device_purchase",
+    "frustrations",
+    "frustrations_other",
+    "spending"
+  ],
+
+  "BISHSTIM Concept Feedback": [
+    "concept_interest",
+    "potential_benefits",
+    "potential_benefits_other",
+    "appealing_features",
+    "appealing_features_other",
+    "barriers",
+    "barriers_other"
+  ],
+
+  "Purchase Interest & Final Thoughts": [
+    "purchase_likelihood",
+    "price",
+    "price_other",
+    "early_access",
+    "unmet_needs",
+    "confidence"
+  ]
+
 };
 
+
+/* ================================================
+   JSON RESPONSE HELPER
+================================================ */
+
 function json(data, status, origin) {
+
   return new Response(JSON.stringify(data), {
-    status,
+
+    status: status,
+
     headers: {
+
       "Content-Type": "application/json; charset=utf-8",
+
       "Access-Control-Allow-Origin": origin || "null",
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
+
+      "Access-Control-Allow-Methods": "POST, OPTIONS, GET",
+
       "Access-Control-Allow-Headers": "Content-Type",
-      "Vary": "Origin"
+
+      "Vary": "Origin",
+
+      "Cache-Control": "no-store"
+
     }
+
   });
+
 }
 
+
+/* ================================================
+   MAIN WORKER
+================================================ */
+
 export default {
+
   async fetch(request, env) {
+
     const allowedOrigin = env.ALLOWED_ORIGIN;
     const origin = request.headers.get("Origin");
 
-    if (!allowedOrigin || origin !== allowedOrigin) {
-      return json({ error: "Origin not allowed." }, 403, allowedOrigin);
+
+    /* --------------------------------------------
+       CHECK CONFIGURATION
+    -------------------------------------------- */
+
+    if (!allowedOrigin) {
+
+      return json({
+
+        success: false,
+
+        error: "Cloudflare configuration error.",
+
+        details: "ALLOWED_ORIGIN has not been configured."
+
+      }, 500);
+
     }
+
+
+    /* --------------------------------------------
+       CHECK WEBSITE ORIGIN
+    -------------------------------------------- */
+
+    if (origin !== allowedOrigin) {
+
+      return json({
+
+        success: false,
+
+        error: "Origin not allowed.",
+
+        details: "The website origin does not match ALLOWED_ORIGIN."
+
+      }, 403, allowedOrigin);
+
+    }
+
+
+    /* --------------------------------------------
+       HANDLE CORS PREFLIGHT
+    -------------------------------------------- */
 
     if (request.method === "OPTIONS") {
+
       return new Response(null, {
+
         status: 204,
+
         headers: {
+
           "Access-Control-Allow-Origin": allowedOrigin,
-          "Access-Control-Allow-Methods": "POST, OPTIONS",
+
+          "Access-Control-Allow-Methods": "POST, OPTIONS, GET",
+
           "Access-Control-Allow-Headers": "Content-Type",
+
           "Access-Control-Max-Age": "86400",
+
           "Vary": "Origin"
+
         }
+
       });
+
     }
+
+
+    /* --------------------------------------------
+       HEALTH CHECK
+    -------------------------------------------- */
+
+    if (request.method === "GET") {
+
+      return json({
+
+        success: true,
+
+        message: "BISHSTIM submission Worker is running.",
+
+        worker: "BISHSTIM Airtable Bridge",
+
+        airtableConfigured: Boolean(env.AIRTABLE_TOKEN),
+
+        timestamp: new Date().toISOString()
+
+      }, 200, allowedOrigin);
+
+    }
+
+
+    /* --------------------------------------------
+       ONLY ACCEPT POST REQUESTS
+    -------------------------------------------- */
 
     if (request.method !== "POST") {
-      return json({ error: "Method not allowed." }, 405, allowedOrigin);
+
+      return json({
+
+        success: false,
+
+        error: "Method not allowed."
+
+      }, 405, allowedOrigin);
+
     }
+
+
+    /* --------------------------------------------
+       CHECK AIRTABLE TOKEN
+    -------------------------------------------- */
 
     if (!env.AIRTABLE_TOKEN) {
-      return json({ error: "The Airtable token is not configured on the Worker." }, 500, allowedOrigin);
+
+      return json({
+
+        success: false,
+
+        error: "Airtable token is missing.",
+
+        details: "Add AIRTABLE_TOKEN as a Cloudflare Worker secret."
+
+      }, 500, allowedOrigin);
+
     }
+
+
+    /* --------------------------------------------
+       READ SUBMISSION
+    -------------------------------------------- */
 
     let payload;
+
     try {
+
       payload = await request.json();
-    } catch {
-      return json({ error: "Invalid JSON payload." }, 400, allowedOrigin);
+
+    } catch (error) {
+
+      return json({
+
+        success: false,
+
+        error: "Invalid JSON payload.",
+
+        details: "The submitted survey data could not be read."
+
+      }, 400, allowedOrigin);
+
     }
+
+
+    /* --------------------------------------------
+       VALIDATE ANSWERS
+    -------------------------------------------- */
 
     const answers = payload && payload.answers;
-    if (!answers || typeof answers !== "object" || Array.isArray(answers)) {
-      return json({ error: "Survey answers are missing or invalid." }, 400, allowedOrigin);
+
+    if (
+      !answers ||
+      typeof answers !== "object" ||
+      Array.isArray(answers)
+    ) {
+
+      return json({
+
+        success: false,
+
+        error: "Survey answers are missing or invalid."
+
+      }, 400, allowedOrigin);
+
     }
+
+
+    /* --------------------------------------------
+       PREPARE AIRTABLE FIELDS
+    -------------------------------------------- */
+
+    const submittedAt = new Date().toISOString();
 
     const fields = {
-      "Response": "BISHSTIM response " + new Date().toISOString(),
-      "Submitted At": new Date().toISOString(),
-      "Survey Version": "29-question survey",
-      "Early Access Interest": String(answers.early_access || "")
+
+      "Response": "BISHSTIM response " + submittedAt,
+
+      "Submitted At": submittedAt,
+
+      "Survey Version": "BISHSTIM Wellness Research Survey",
+
+      "Early Access Interest": String(
+        answers.early_access || ""
+      )
+
     };
 
+
+    /* --------------------------------------------
+       GROUP ANSWERS INTO AIRTABLE FIELDS
+    -------------------------------------------- */
+
     for (const [fieldName, keys] of Object.entries(GROUPS)) {
+
       const section = {};
+
       for (const key of keys) {
-        if (Object.prototype.hasOwnProperty.call(answers, key)) {
+
+        if (
+          Object.prototype.hasOwnProperty.call(answers, key)
+        ) {
+
           section[key] = answers[key];
+
         }
+
       }
+
       fields[fieldName] = JSON.stringify(section);
+
     }
 
-    fields["Full Answers (JSON)"] = JSON.stringify(answers);
 
-    const airtableResponse = await fetch(
-      `https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/${AIRTABLE_TABLE_ID}`,
-      {
-        method: "POST",
-        headers: {
-          "Authorization": `Bearer ${env.AIRTABLE_TOKEN}`,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ records: [{ fields }] })
-      }
-    );
+    /* --------------------------------------------
+       SAVE COMPLETE ANSWERS
+    -------------------------------------------- */
 
-    const result = await airtableResponse.json().catch(() => ({}));
-    if (!airtableResponse.ok) {
+    fields["Full Answers (JSON)"] =
+      JSON.stringify(answers);
+
+
+    /* --------------------------------------------
+       SEND TO AIRTABLE
+    -------------------------------------------- */
+
+    let airtableResponse;
+
+    try {
+
+      airtableResponse = await fetch(
+
+        AIRTABLE_API_URL,
+
+        {
+
+          method: "POST",
+
+          headers: {
+
+            "Authorization": `Bearer ${env.AIRTABLE_TOKEN}`,
+
+            "Content-Type": "application/json"
+
+          },
+
+          body: JSON.stringify({
+
+            records: [
+
+              {
+
+                fields: fields
+
+              }
+
+            ]
+
+          })
+
+        }
+
+      );
+
+    } catch (error) {
+
       return json({
-        error: "Airtable could not save the response.",
-        details: result.error?.message || result.error?.type || "Unknown Airtable error."
+
+        success: false,
+
+        error: "Could not connect to Airtable.",
+
+        details: error.message || "Network connection failed."
+
       }, 502, allowedOrigin);
+
     }
 
-    return json({ success: true, recordId: result.records?.[0]?.id || null }, 200, allowedOrigin);
+
+    /* --------------------------------------------
+       READ AIRTABLE RESPONSE
+    -------------------------------------------- */
+
+    let result;
+
+    try {
+
+      result = await airtableResponse.json();
+
+    } catch (error) {
+
+      return json({
+
+        success: false,
+
+        error: "Airtable returned an invalid response.",
+
+        details: "The Airtable response could not be read."
+
+      }, 502, allowedOrigin);
+
+    }
+
+
+    /* --------------------------------------------
+       HANDLE AIRTABLE ERRORS
+    -------------------------------------------- */
+
+    if (!airtableResponse.ok) {
+
+      const airtableError = result.error;
+
+      let details = "Unknown Airtable error.";
+
+      if (typeof airtableError === "string") {
+
+        details = airtableError;
+
+      } else if (airtableError && airtableError.message) {
+
+        details = airtableError.message;
+
+      } else if (airtableError && airtableError.type) {
+
+        details = airtableError.type;
+
+      }
+
+      return json({
+
+        success: false,
+
+        error: "Airtable could not save the response.",
+
+        details: details,
+
+        airtableStatus: airtableResponse.status
+
+      }, 502, allowedOrigin);
+
+    }
+
+
+    /* --------------------------------------------
+       CONFIRM RECORD WAS CREATED
+    -------------------------------------------- */
+
+    const record = result.records && result.records[0];
+
+    if (!record || !record.id) {
+
+      return json({
+
+        success: false,
+
+        error: "Airtable did not confirm record creation.",
+
+        details: "No record ID was returned."
+
+      }, 502, allowedOrigin);
+
+    }
+
+
+    /* --------------------------------------------
+       SUCCESS
+    -------------------------------------------- */
+
+    return json({
+
+      success: true,
+
+      message: "BISHSTIM survey response saved successfully.",
+
+      recordId: record.id,
+
+      submittedAt: submittedAt
+
+    }, 200, allowedOrigin);
+
   }
+
 };
+
