@@ -255,6 +255,96 @@ button:focus-visible {
   line-height: 1.6;
 }
 
+/* ================================
+   THANK YOU PAGE
+================================ */
+
+.thanks {
+  padding: 48px 32px 44px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--blue-light), var(--green-light) 55%, var(--pink-light));
+}
+
+.thanks-icon {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--green-dark);
+  background: var(--white);
+  box-shadow: 0 6px 20px rgba(53, 127, 112, 0.18);
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.thanks h1 {
+  font-size: clamp(1.7rem, 6vw, 2.4rem);
+  margin: 12px auto 14px;
+}
+
+.thanks p {
+  max-width: 460px;
+  margin: 0 auto 8px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.thanks-divider {
+  width: 60px;
+  height: 3px;
+  margin: 28px auto 24px;
+  border: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--green), var(--pink));
+}
+
+.thanks h2 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 26px;
+  border-radius: 10px;
+  color: var(--white);
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.social-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(24, 52, 58, 0.18);
+}
+
+.social-link:focus-visible {
+  outline: 3px solid rgba(96, 155, 196, 0.45);
+  outline-offset: 3px;
+}
+
+.social-link.tiktok {
+  background: var(--ink);
+}
+
+.social-link.instagram {
+  background: linear-gradient(135deg, var(--pink), var(--blue));
+}
+
 @media (max-width: 520px) {
   .shell {
     width: 100%;
@@ -273,5 +363,14 @@ button:focus-visible {
   .disclaimer {
     margin-left: 20px;
     margin-right: 20px;
+  }
+
+  .thanks {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .social-link {
+    width: 100%;
   }
 }
