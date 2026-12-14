@@ -1,0 +1,8 @@
+{
+  "name": "bishgosh",
+  "main": "cloudflare-worker.js",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    "ALLOWED_ORIGIN": "https://bishgosh.github.io"
+  }
+}
