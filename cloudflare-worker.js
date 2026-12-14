@@ -174,7 +174,7 @@ export default {
 
       if (origin && origin !== allowedOrigin) {
         return json({
-          success: true,
+          success: false,
           error: "Origin not allowed."
         }, 403, allowedOrigin);
       }
