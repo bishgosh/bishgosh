@@ -174,7 +174,7 @@ export default {
 
       if (origin && origin !== allowedOrigin) {
         return json({
-          success: false,
+          success: true,
           error: "Origin not allowed."
         }, 403, allowedOrigin);
       }
@@ -183,8 +183,10 @@ export default {
         success: true,
         message: "BISHSTIM submission Worker is running.",
         worker: "BISHSTIM Airtable Bridge",
-        airtableConfigured: Boolean(env.AIRTABLE_TOKEN),
-        timestamp: new Date().toISOString()
+       airtableConfigured: Boolean(env.AIRTABLE_TOKEN),
+       envKeys: Object.keys(env),
+      tokenLength: env.AIRTABLE_TOKEN ? String(env.AIRTABLE_TOKEN).length : 0,
+      timestamp: new Date().toISOString() 
       }, 200, allowedOrigin);
     }
 
