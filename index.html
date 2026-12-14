@@ -912,6 +912,45 @@ form.addEventListener("submit", async event => {
 
     document.getElementById("thank-you").hidden = false;
 
+    document.querySelector(".shell").innerHTML = `
+      <div class="thanks">
+
+        <div class="thanks-icon">✓</div>
+
+        <div class="brand">BISHSTIM</div>
+
+        <h1>Thank you for completing the survey!</h1>
+
+        <p>
+          Your responses have been saved. Your feedback is a big help in
+          shaping the future of BISHSTIM.
+        </p>
+
+        <hr class="thanks-divider">
+
+        <h2>Follow us on social media</h2>
+
+        <p>Follow along to keep up with our development journey.</p>
+
+        <div class="social-links">
+          <a class="social-link tiktok"
+             href="https://www.tiktok.com/@bishgosh"
+             target="_blank" rel="noopener noreferrer">
+            TikTok · @bishgosh
+          </a>
+
+          <a class="social-link instagram"
+             href="https://www.instagram.com/bishgosh/"
+             target="_blank" rel="noopener noreferrer">
+            Instagram · @bishgosh
+          </a>
+        </div>
+
+      </div>
+    `;
+
+    window.scrollTo({ top: 0 });
+
     window.scrollTo({
       top: 0,
       behavior: "smooth"
